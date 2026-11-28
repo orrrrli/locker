@@ -7,6 +7,10 @@ services:
       # Soft heap limit below the container's 256M, so the GC works harder
       # before the kernel OOM-kills the process.
       GOMEMLIMIT: 200MiB
+      # env_file passes the whole .env, which also holds the postgres superuser password
+      # (the postgres and backup services need it). The API connects through DATABASE_URL,
+      # as the non-superuser locker_app, so it never needs this one: blank it here.
+      POSTGRES_PASSWORD: ""
     volumes:
       # The APNs .p8 key, if any (docs/operations.md). Docker creates an empty
       # ./secrets when it is missing, and push stays off.
